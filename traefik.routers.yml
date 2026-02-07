@@ -1,0 +1,148 @@
+http:
+  middlewares:
+    ip-auth:
+      forwardAuth:
+        address: "http://afriwok.localhost/auth/authenticate"
+        trustForwardHeader: true
+        authRequestHeaders:
+          - "X-Forwarded-For"
+        authResponseHeaders:
+          - "X-Forwarded-User"
+
+  routers:
+    dashboard:
+      entryPoints:
+        - "web"
+      rule: "Host(`dashboard.localhost`) && (PathPrefix(`/api`) || PathPrefix(`/dashboard`))"
+      service: api@internal
+
+    auth-router:
+      entryPoints:
+        - "web"
+        # - "websecure"
+      rule: "Host(`afriwok.localhost`) && PathPrefix(`/auth`)"
+      service: auth-service
+
+    ip-router:
+      entryPoints:
+        - "web"
+        # - "websecure"
+      rule: "Host(`afriwok.localhost`) && PathPrefix(`/ip`)"
+      service: ip-service
+      middlewares:
+        - ip-auth
+
+    info-router:
+      entryPoints:
+        - "web"
+        # - "websecure"
+      rule: "Host(`afriwok.localhost`) && PathPrefix(`/info`)"
+      service: info-service
+      middlewares:
+        - ip-auth
+
+    user-router:
+      entryPoints:
+        - "web"
+        # - "websecure"
+      rule: "Host(`afriwok.localhost`) && PathPrefix(`/user`)"
+      service: user-service
+      middlewares:
+        - ip-auth
+
+  services:
+    auth-service:
+      failover:
+        healthCheck: {}
+        service: auth-service-main
+        fallback: auth-service-backup
+
+    auth-service-main:
+      loadBalancer:
+        healthCheck:
+          path: /auth/health
+          interval: "10s"
+          timeout: "3s"
+        servers:
+          - url: "http://192.168.1.34:8001"
+
+    auth-service-backup:
+      loadBalancer:
+        healthCheck:
+          path: /auth/health
+          interval: "10s"
+          timeout: "3s"
+        servers:
+          - url: "http://192.168.1.34:9001"
+
+    ip-service:
+      failover:
+        healthCheck: {}
+        service: ip-service-main
+        fallback: ip-service-backup
+
+    ip-service-main:
+      loadBalancer:
+        healthCheck:
+          path: /ip/health
+          interval: "10s"
+          timeout: "3s"
+        servers:
+          - url: "http://192.168.1.34:8002"
+
+    ip-service-backup:
+      loadBalancer:
+        healthCheck:
+          path: /ip/health
+          interval: "10s"
+          timeout: "3s"
+        servers:
+          - url: "http://192.168.1.34:9002"
+
+    info-service:
+      failover:
+        healthCheck: {}
+        service: info-service-main
+        fallback: info-service-backup
+
+    info-service-main:
+      loadBalancer:
+        healthCheck:
+          path: /info/health
+          interval: "10s"
+          timeout: "3s"
+        servers:
+          - url: "http://192.168.1.34:8003"
+
+    info-service-backup:
+      loadBalancer:
+        healthCheck:
+          path: /info/health
+          interval: "10s"
+          timeout: "3s"
+        servers:
+          - url: "http://192.168.1.34:9003"
+
+    user-service:
+      failover:
+        healthCheck: {}
+        service: user-service-main
+        fallback: user-service-backup
+
+    user-service-main:
+      loadBalancer:
+        healthCheck:
+          path: /user/health
+          interval: "10s"
+          timeout: "3s"
+        servers:
+          - url: "http://192.168.1.34:8004"
+
+    user-service-backup:
+      loadBalancer:
+        healthCheck:
+          path: /user/health
+          interval: "10s"
+          timeout: "3s"
+        servers:
+          - url: "http://192.168.1.34:9004"

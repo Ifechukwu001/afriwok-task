@@ -1,0 +1,33 @@
+providers:
+  file:
+    directory: "/etc/traefik"
+    watch: true
+  # docker:
+  #   endpoint: "unix:///var/run/docker.sock"
+  #   network: proxy
+  #   exposedByDefault: false
+
+entryPoints:
+  web:
+    address: :80
+    # http:
+    #   redirections:
+    #     entryPoint:
+    #       to: websecure
+    #       scheme: https
+    #       permanent: true
+
+  # websecure:
+  #   address: :433
+  #   http:
+  #     tls: {}
+
+api:
+  dashboard: true
+  insecure: true
+
+accessLog: {}
+
+tracing: {}
+log:
+  level: INFO

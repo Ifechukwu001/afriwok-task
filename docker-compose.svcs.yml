@@ -1,0 +1,54 @@
+name: "afriwok"
+services:
+  auth:
+    build:
+      context: .
+      dockerfile: Dockerfile.auth
+    ports:
+      - "8001:8000"
+    networks:
+      - proxy
+    restart: unless-stopped
+    labels:
+      - traefik.http.routers.auth.rule=Host(`afriwok.localhost`)
+
+  ip:
+    build:
+      context: .
+      dockerfile: Dockerfile.ip
+    ports:
+      - "8002:8000"
+    networks:
+      - proxy
+    restart: unless-stopped
+    labels:
+      - traefik.http.routers.ip.rule=Host(`afriwok.localhost`)
+
+  info:
+    build:
+      context: .
+      dockerfile: Dockerfile.info
+    ports:
+      - "8003:8000"
+    networks:
+      - proxy
+    restart: unless-stopped
+    labels:
+      - traefik.http.routers.info.rule=Host(`afriwok.localhost`)
+
+  user:
+    build:
+      context: .
+      dockerfile: Dockerfile.user
+    ports:
+      - "8004:8000"
+    networks:
+      - proxy
+    restart: unless-stopped
+    labels:
+      - traefik.http.routers.user.rule=Host(`afriwok.localhost`)
+
+networks:
+  proxy:
+    driver: bridge
+    name: proxy
