@@ -10,23 +10,21 @@ http:
           - "X-Forwarded-User"
 
   routers:
-    dashboard:
+    dashboard-router:
       entryPoints:
         - "web"
-      rule: "Host(`dashboard.localhost`) && (PathPrefix(`/api`) || PathPrefix(`/dashboard`))"
+      rule: "Host(`dashboard.localhost`) && (Path(`/`) || PathPrefix(`/api`) || PathPrefix(`/dashboard`))"
       service: api@internal
 
     auth-router:
       entryPoints:
         - "web"
-        # - "websecure"
       rule: "Host(`afriwok.localhost`) && PathPrefix(`/auth`)"
       service: auth-service
 
     ip-router:
       entryPoints:
         - "web"
-        # - "websecure"
       rule: "Host(`afriwok.localhost`) && PathPrefix(`/ip`)"
       service: ip-service
       middlewares:
@@ -35,7 +33,6 @@ http:
     info-router:
       entryPoints:
         - "web"
-        # - "websecure"
       rule: "Host(`afriwok.localhost`) && PathPrefix(`/info`)"
       service: info-service
       middlewares:
@@ -44,7 +41,6 @@ http:
     user-router:
       entryPoints:
         - "web"
-        # - "websecure"
       rule: "Host(`afriwok.localhost`) && PathPrefix(`/user`)"
       service: user-service
       middlewares:
@@ -64,7 +60,7 @@ http:
           interval: "10s"
           timeout: "3s"
         servers:
-          - url: "http://192.168.1.34:8001"
+          - url: "http://10.179.252.198:8001"
 
     auth-service-backup:
       loadBalancer:
@@ -73,7 +69,7 @@ http:
           interval: "10s"
           timeout: "3s"
         servers:
-          - url: "http://192.168.1.34:9001"
+          - url: "http://10.179.252.198:9001"
 
     ip-service:
       failover:
@@ -88,7 +84,7 @@ http:
           interval: "10s"
           timeout: "3s"
         servers:
-          - url: "http://192.168.1.34:8002"
+          - url: "http://10.179.252.198:8002"
 
     ip-service-backup:
       loadBalancer:
@@ -97,7 +93,7 @@ http:
           interval: "10s"
           timeout: "3s"
         servers:
-          - url: "http://192.168.1.34:9002"
+          - url: "http://10.179.252.198:9002"
 
     info-service:
       failover:
@@ -112,7 +108,7 @@ http:
           interval: "10s"
           timeout: "3s"
         servers:
-          - url: "http://192.168.1.34:8003"
+          - url: "http://10.179.252.198:8003"
 
     info-service-backup:
       loadBalancer:
@@ -121,7 +117,7 @@ http:
           interval: "10s"
           timeout: "3s"
         servers:
-          - url: "http://192.168.1.34:9003"
+          - url: "http://10.179.252.198:9003"
 
     user-service:
       failover:
@@ -136,7 +132,7 @@ http:
           interval: "10s"
           timeout: "3s"
         servers:
-          - url: "http://192.168.1.34:8004"
+          - url: "http://10.179.252.198:8004"
 
     user-service-backup:
       loadBalancer:
@@ -145,4 +141,4 @@ http:
           interval: "10s"
           timeout: "3s"
         servers:
-          - url: "http://192.168.1.34:9004"
+          - url: "http://10.179.252.198:9004"
